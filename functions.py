@@ -76,7 +76,7 @@ class Menus:
         self.start_button = Button(self.width // 2 - 120, 420, screen, 240, 70, (0, 128, 255), "Start", (255, 255, 255), font)
         self.clear_button = Button(150, 660, screen, 170, 40, (255, 0, 0), "Clear", (255, 255, 255), font)
         self.submit_button = Button(680, 660, screen, 170, 40, (0, 255, 0), "Submit", (255, 255, 255), font)
-        self.next_button = Button(self.width // 2 - 120, 420, screen, 240, 70, (0, 128, 255), "Next", (255, 255, 255), font)
+        self.next_button = Button(self.width // 2 - 120, 550, screen, 240, 70, (0, 128, 255), "Next", (255, 255, 255), font)
         self.canvas = Canvas(self.screen,150, 120, 700, 500, (255, 255, 255))
 
     def draw_title_screen(self):
@@ -97,13 +97,13 @@ class Menus:
         self.screen.fill(self.bckcolor)
         
         title = self.font.render("AI Results", True, self.txtcolor)
-        self.screen.blit(title, (350, 120))
+        self.screen.blit(title, (self.width//2 - title.get_width()//2, 120))
         wanted_text = self.font.render(f"You were asked to draw: {wanted}", True, self.txtcolor)
-        self.screen.blit(wanted_text, (180, 250))
+        self.screen.blit(wanted_text, (self.width//2 - wanted_text.get_width()//2, 250))
         
         guess_text = self.font.render(f"AI guessed: {guessed}", True, self.txtcolor)
-        self.screen.blit(guess_text, (180, 330))
+        self.screen.blit(guess_text, (self.width//2 - guess_text.get_width()//2, 330))
         confidence_text = self.font.render(f"Confidence: {confidence}%",True,self.txtcolor)
-        self.screen.blit(confidence_text, (180, 410))
+        self.screen.blit(confidence_text, (self.width//2 - confidence_text.get_width()//2, 410))
         
         self.next_button.draw_button()

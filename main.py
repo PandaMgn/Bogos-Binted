@@ -71,6 +71,7 @@ while running:
                 elif game_screen.submit_button.rect.collidepoint(event.pos):
                     game_screen.canvas.submit_drawing(current_prompt)
 
+                    
                     demo = myproject.prediction(f"submissions/{current_prompt}.png")
                     prediction_label = demo["class_name"]
                     prediction_confidence = demo["confidence"]
@@ -78,7 +79,7 @@ while running:
                     results_screen.text = current_prompt
                     results_screen.draw_result_screen(current_prompt, prediction_label, prediction_confidence)
                     game_state = RESULT
-
+                    
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_c:
                 game_screen.canvas.clear_canvas()
@@ -93,6 +94,7 @@ while running:
         game_screen.draw_game_screen()
 
     elif game_state == RESULT:
+        results_screen.draw_result_screen(current_prompt, prediction_label, prediction_confidence)
         if event.type == pygame.MOUSEBUTTONDOWN:
             if results_screen.next_button.rect.collidepoint(event.pos):
                 current_prompt = random.choice(prompts)
